@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Peace Treaty 🤍</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffd6e0, #fff0f5);
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 28px;
+    color: #333;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 15px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yes {
+    background-color: #ff4d6d;
+    color: white;
+    position: relative;
+}
+
+#no {
+    background-color: #4CAF50;
+    color: white;
+}
+
+#message {
+    margin-top: 20px;
+    font-size: 20px;
+    display: none;
+    color: #444;
+}
+
+.popup {
+    position: absolute;
+    top: 10%;
+    background: white;
+    padding: 15px 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    font-size: 16px;
+    animation: fade 2s ease;
+}
+
+@keyframes fade {
+    0% {opacity: 0;}
+    100% {opacity: 1;}
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    color: #ff4d6d;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Are you still mad at me? 🥺</h1>
+    <button id="yes">Yes 😤</button>
+    <button id="no">No 🤍</button>
+    <div id="message">
+        Yaaayyy 😭🤍  
+        Peace treaty accepted!  
+        Flowers 🌸 Chocolates 🍫 Ice Cream 🍨  
+        And unlimited songs 🎶  
+        Hug loading... 🤗
+    </div>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const message = document.getElementById("message");
+const music = document.getElementById("bgMusic");
+
+const messages = [
+    "Yaar gussa chhod dijiye na 🥺",
+    "Maan jaiye na please 🙏🏻",
+    "Areeeeeeeeeeeeeeeeee😭",
+    "Mujhe aise nahi rehna aapse 😭",
+    "Galti ho gayi yaar, sorry 😔",
+    "Itna bhi kya gussa 😭",
+    "Kal se baat thik se nahi ho paa rahi 🥺",
+    "Please maan jao na 🙏🏻",
+    "Aapke bina smile ke bina kuch achha nahi lagta 😔"
+];
+
+let index = 0;
+
+// Yes button bhaagega + popup
+yesBtn.addEventListener("mouseover", () => {
+
+    // Move button
+    yesBtn.style.position = "absolute";
+    yesBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    yesBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+
+    // Show popup message
+    const popup = document.createElement("div");
+    popup.classList.add("popup");
+    popup.innerText = messages[index];
+    document.body.appendChild(popup);
+
+    index = (index + 1) % messages.length;
+
+    setTimeout(() => {
+        popup.remove();
+    }, 2000);
+});
+
+// No button = happy ending
+noBtn.addEventListener("click", () => {
+    message.style.display = "block";
+    music.play();
+});
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 500);
+
+</script>
+
+</body>
+</html
